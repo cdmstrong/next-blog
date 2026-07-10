@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+out
+.env.local
+*.md
+!README.md
+.playwright-mcp
+blog-code-*.png
+blog-post-typography.png
+code-highlight-test.png

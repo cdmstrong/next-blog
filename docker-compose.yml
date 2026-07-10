@@ -1,0 +1,36 @@
+services:
+  blog:
+    build: .
+    container_name: blog
+    restart: always
+    env_file:
+      - .env.production
+    volumes:
+      - blog-data:/app/data
+      - blog-content:/app/src/content
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.blog.rule=Host(`blog.dggpt.top`)"
+      - "traefik.http.routers.blog.entryPoints=websecure"
+      - "traefik.http.routers.blog.tls.certresolver=myresolver"
+      - "traefik.http.services.blog.loadbalancer.server.port=3000"
+      - "traefik.http.routers.blog-http.rule=Host(`blog.dggpt.top`)"
+      - "traefik.http.routers.blog-http.entryPoints=web"
+      - "traefik.http.middlewares.blog-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.blog-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.blog-http.middlewares=blog-redirect"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  blog-data:
+  blog-content:
+
+networks:
+  traefik-net:
+    external: true

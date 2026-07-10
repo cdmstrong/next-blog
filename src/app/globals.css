@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+
+  .dark {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.2);
+  }
+
+  .dark ::selection {
+    background: rgba(96, 165, 250, 0.3);
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ===== Prose: @tailwindcss/typography overrides ===== */
+.prose {
+  --tw-prose-body: #374151;
+  --tw-prose-headings: #111827;
+  --tw-prose-links: #2563eb;
+  --tw-prose-bold: #111827;
+  --tw-prose-code: #e11d48;
+  --tw-prose-pre-bg: #0d1117;
+  --tw-prose-pre-code: #e6edf3;
+  --tw-prose-th-borders: #e5e7eb;
+  --tw-prose-td-borders: #f3f4f6;
+  --tw-prose-counters: #9ca3af;
+  --tw-prose-bullets: #9ca3af;
+  --tw-prose-hr: #e5e7eb;
+  --tw-prose-quotes: #374151;
+  --tw-prose-quote-borders: #d1d5db;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.prose p {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.dark .prose {
+  --tw-prose-body: #d1d5db;
+  --tw-prose-headings: #f3f4f6;
+  --tw-prose-links: #60a5fa;
+  --tw-prose-bold: #f3f4f6;
+  --tw-prose-code: #fb7185;
+  --tw-prose-pre-bg: #0d1117;
+  --tw-prose-pre-code: #e6edf3;
+  --tw-prose-th-borders: #374151;
+  --tw-prose-td-borders: #1f2937;
+  --tw-prose-counters: #6b7280;
+  --tw-prose-bullets: #6b7280;
+  --tw-prose-hr: #374151;
+  --tw-prose-quotes: #d1d5db;
+  --tw-prose-quote-borders: #4b5563;
+}
+
+/* ===== Inline code ===== */
+.prose :not(pre) > code {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  font-weight: 500;
+  background: #f3f4f6;
+  color: #e11d48;
+  padding: 0.15em 0.4em;
+  border-radius: 0.25em;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.dark .prose :not(pre) > code {
+  background: #1f2937;
+  color: #fb7185;
+}
+
+/* ===== Code blocks (CSDN-inspired) ===== */
+.prose pre {
+  position: relative !important;
+  border-radius: 4px !important;
+  margin-top: 1.5em !important;
+  margin-bottom: 1.5em !important;
+  overflow: hidden !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: #282c34 !important;
+  color: #abb2bf !important;
+}
+
+.prose pre > code {
+  display: block !important;
+  font-family: "Fira Code", "JetBrains Mono", Consolas, "Courier New", monospace !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  padding: 16px !important;
+  border: 0 !important;
+  overflow-x: auto !important;
+}
+
+.prose pre > code > span[data-line] {
+  display: block;
+  padding: 0 0;
+  min-height: 1em;
+}
+
+/* ===== Shiki token colors ===== */
+.prose pre code span[style*="--shiki-light"],
+.prose pre code span[style*="--shiki-dark"] {
+  color: var(--shiki-dark) !important;
+}
+
+:root:not(.dark) .prose pre code span[style*="--shiki-light"],
+:root:not(.dark) .prose pre code span[style*="--shiki-dark"] {
+  color: var(--shiki-light) !important;
+}
+
+:root:not(.dark) .prose pre {
+  background: #fafafa !important;
+  color: #383a42 !important;
+}
+
+/* ===== Shiki theme visibility ===== */
+.dark .prose pre [data-theme="light"],
+.dark .prose pre [data-rehype-pretty-code-theme="light"] {
+  display: none !important;
+}
+
+.dark .prose pre [data-theme="dark"],
+.dark .prose pre [data-rehype-pretty-code-theme="dark"] {
+  display: block !important;
+  background: none !important;
+  color: inherit !important;
+}
+
+:root:not(.dark) .prose pre [data-theme="dark"],
+:root:not(.dark) .prose pre [data-rehype-pretty-code-theme="dark"] {
+  display: none !important;
+}
+
+:root:not(.dark) .prose pre [data-theme="light"],
+:root:not(.dark) .prose pre [data-rehype-pretty-code-theme="light"] {
+  display: block !important;
+  background: none !important;
+  color: inherit !important;
+}
+
+/* ===== Code block language badge ===== */
+.prose pre [data-language]::before {
+  content: attr(data-language) !important;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #636d83;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  font-family: "Fira Code", Consolas, monospace;
+  z-index: 1;
+  line-height: 1.4;
+}
+
+:root:not(.dark) .prose pre [data-language]::before {
+  color: #a0a1a7;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Filename badge via data-meta */
+.prose pre [data-meta]::after {
+  content: attr(data-meta);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 16px;
+  font-size: 12px;
+  color: #636d83;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom-right-radius: 4px;
+  font-family: "Fira Code", Consolas, monospace;
+  z-index: 1;
+  line-height: 1.4;
+}
+
+:root:not(.dark) .prose pre [data-meta]::after {
+  color: #a0a1a7;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Highlighted line */
+.prose pre code .line--highlighted {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-left: 3px solid #2563eb !important;
+  padding-left: calc(1.5em - 3px) !important;
+}
+
+.dark .prose pre code .line--highlighted {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-left-color: #60a5fa !important;
+}
+
+/* Highlighted characters/words */
+.prose pre code .word--highlighted {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 0.2em;
+  padding: 0.1em 0.2em;
+}
+
+.dark .prose pre code .word--highlighted {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Line numbers */
+.prose pre code[data-line-numbers] .line {
+  counter-increment: line;
+}
+
+.prose pre code[data-line-numbers] .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2.5em;
+  margin-right: 1em;
+  text-align: right;
+  color: #8b949e;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+.prose pre code[data-line-numbers] .line--highlighted::before {
+  color: #e6edf3;
+  opacity: 1;
+}
+
+:root:not(.dark) .prose pre code[data-line-numbers] .line::before {
+  color: #8c959f;
+}
+
+:root:not(.dark) .prose pre code[data-line-numbers] .line--highlighted::before {
+  color: #24292f;
+}
+
+/* ===== Blockquote ===== */
+.prose blockquote {
+  font-weight: 500;
+  font-style: normal;
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  padding: 0.75em 1.25em;
+  margin: 1.75em 0;
+  border-radius: 0 0.5em 0.5em 0;
+  color: #1e40af;
+}
+
+.dark .prose blockquote {
+  border-left-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+}
+
+/* ===== Table ===== */
+.prose table {
+  font-size: 0.9em;
+  border-radius: 0.5em;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.prose th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.prose td {
+  background: #ffffff;
+}
+
+.dark .prose table {
+  border-color: #374151;
+}
+
+.dark .prose th {
+  background: #111827;
+}
+
+.dark .prose td {
+  background: #0a0a0a;
+}
+
+/* ===== Image ===== */
+.prose img {
+  border-radius: 0.75em;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.dark .prose img {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Heading anchors ===== */
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 5rem;
+}
+
+/* ===== Custom callout/admonition ===== */
+.prose .callout {
+  padding: 1em 1.25em;
+  border-radius: 0.5em;
+  margin: 1.5em 0;
+  border-left: 4px solid;
+  font-size: 0.95em;
+}
+
+.prose .callout-info {
+  border-left-color: #3b82f6;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.prose .callout-warning {
+  border-left-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.prose .callout-error {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.dark .prose .callout-info {
+  border-left-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+}
+
+.dark .prose .callout-warning {
+  border-left-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+}
+
+.dark .prose .callout-error {
+  border-left-color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
