@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getAllResources } from "@/lib/resources";
 
-const SITE_URL = "https://blog.dggpt.top";
+const SITE_URL = "https://blog.dgkjchen.top";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts().map((post) => ({

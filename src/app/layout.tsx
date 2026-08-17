@@ -3,7 +3,7 @@ import "./globals.css";
 import { LayoutShell } from "@/components/LayoutShell";
 
 const SITE_NAME = "东哥科技博客";
-const SITE_URL = "https://blog.dggpt.top";
+const SITE_URL = "https://blog.dgkjchen.top";
 const SITE_DESCRIPTION = "东哥科技博客——专注前沿AI技术实践分享、开源项目解读、开发工具推荐与编程资源下载，助力开发者高效成长";
 
 export const metadata: Metadata = {

@@ -9,7 +9,7 @@ import { rehypePrettyCodeOptions, mdxComponents, mdxRemarkPlugins } from "@/lib/
 import { CodeBlockEnhancer } from "@/components/CodeBlockEnhancer";
 import { ViewTracker } from "@/components/ViewTracker";
 
-const SITE_URL = "https://blog.dggpt.top";
+const SITE_URL = "https://blog.dgkjchen.top";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;

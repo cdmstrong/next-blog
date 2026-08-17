@@ -4,9 +4,9 @@ FROM node:22-alpine AS base
 FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm install --omit=dev && \
+RUN npm install --omit=dev --legacy-peer-deps && \
     cp -R node_modules /prod_modules && \
-    npm install
+    npm install --legacy-peer-deps
 
 # --- Build ---
 FROM base AS builder

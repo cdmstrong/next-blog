@@ -9,11 +9,11 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "东哥科技博客",
-  url: "https://blog.dggpt.top",
+  url: "https://blog.dgkjchen.top",
   description: "东哥科技博客——专注前沿AI技术实践分享、开源项目解读、开发工具推荐与编程资源下载，助力开发者高效成长",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://blog.dggpt.top/blog?q={search_term_string}",
+    target: "https://blog.dgkjchen.top/blog?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };

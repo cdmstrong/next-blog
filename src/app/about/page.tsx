@@ -4,7 +4,7 @@ import { BookOpen, Download, Heart, MessageCircle, Video, Sparkles } from "lucid
 export const metadata: Metadata = {
   title: "关于本站",
   description: "东哥科技博客 - 专注前沿AI技术分享，记录技术心得与实用资源",
-  alternates: { canonical: "https://blog.dggpt.top/about" },
+  alternates: { canonical: "https://blog.dgkjchen.top/about" },
 };
 
 export default function AboutPage() {
