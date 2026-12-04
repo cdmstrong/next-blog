@@ -1,50 +1,64 @@
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
-import { getAllResources } from "@/lib/resources";
-
-const SITE_URL = "https://blog.dgkjchen.top";
+import { getAllPosts } from "@/lib/guides";
+import { SITE_URL, LOCALES } from "@/lib/site";
+import { services } from "@/lib/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts().map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
+  const entries: MetadataRoute.Sitemap = [];
 
-  const resources = getAllResources().map((resource) => ({
-    url: `${SITE_URL}/resources`,
-    lastModified: new Date(resource.date),
-    changeFrequency: "weekly" as const,
-    priority: 0.5,
-  }));
+  for (const locale of LOCALES) {
+    const prefix = `${SITE_URL}${locale === "en" ? "" : `/${locale}`}`;
+    const languages = Object.fromEntries(
+      LOCALES.map((l) => [l, `${SITE_URL}${l === "en" ? "" : `/${l}`}`])
+    );
 
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/resources`,
+    entries.push({
+      url: prefix,
       lastModified: new Date(),
       changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-  ];
+      priority: 1.0,
+      alternates: { languages },
+    });
 
-  return [...staticPages, ...posts, ...resources];
+    for (const path of ["/services", "/about"]) {
+      entries.push({
+        url: `${prefix}${path}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: path === "/services" ? 0.9 : 0.5,
+        alternates: {
+          languages: Object.fromEntries(
+            LOCALES.map((l) => [l, `${SITE_URL}${l === "en" ? "" : `/${l}`}${path}`])
+          ),
+        },
+      });
+    }
+
+    for (const service of services) {
+      entries.push({
+        url: `${prefix}/services/${service.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: {
+          languages: Object.fromEntries(
+            LOCALES.map((l) => [l, `${SITE_URL}${l === "en" ? "" : `/${l}`}/services/${service.slug}`])
+          ),
+        },
+      });
+    }
+  }
+
+  for (const post of getAllPosts()) {
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE_URL}${locale === "en" ? "" : `/${locale}`}/guides/${post.slug}`,
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  return entries;
 }

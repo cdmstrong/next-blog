@@ -12,7 +12,7 @@ export interface BlogPost {
   author: string;
 }
 
-const postsDirectory = path.join(process.cwd(), "src", "content", "blog");
+const postsDirectory = path.join(process.cwd(), "src", "content", "guides");
 
 function stripLeadingH1(content: string): string {
   return content.replace(/^#\s+.+\n*/m, "");
@@ -24,8 +24,11 @@ function stripLeadingH1(content: string): string {
  *  3. Slash-prefixed words in headings → escape (heading `/last30days` problematic)
  */
 function sanitizeMdxContent(content: string): string {
+  // Convert Markdown autolinks to explicit links before MDX parses them as JSX.
+  let sanitized = content.replace(/<(https?:\/\/[^>\n]+)>/g, "[$1]($1)");
+
   // Fix heading-level `#digit` patterns: `## #1 ·` → `## 1 ·`
-  let sanitized = content.replace(/^(#{1,6})\s+#(\d+)/gm, "$1 $2");
+  sanitized = sanitized.replace(/^(#{1,6})\s+#(\d+)/gm, "$1 $2");
 
   // Escape bare `<` that aren't part of valid HTML tags or MDX components
   // Matches `<` followed by a digit or `/` (JSX-like but invalid), or `<` not followed by a letter/!

@@ -5,7 +5,7 @@ import path from "path";
 import matter from "gray-matter";
 import { requireAuth } from "@/lib/auth";
 
-const postsDirectory = path.join(process.cwd(), "src", "content", "blog");
+const postsDirectory = path.join(process.cwd(), "src", "content", "guides");
 
 function ensurePostsDirectory() {
   if (!fs.existsSync(postsDirectory)) {

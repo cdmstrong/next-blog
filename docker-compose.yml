@@ -1,26 +1,26 @@
 services:
-  blog:
+  getchinabuddy:
     build: .
-    container_name: blog
+    container_name: getchinabuddy
     restart: always
     env_file:
       - .env.production
     volumes:
-      - blog-data:/app/data
-      - blog-content:/app/src/content
+      - getchinabuddy-data:/app/data
+      - getchinabuddy-content:/app/src/content
     networks:
       - traefik-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.blog.rule=Host(`blog.dgkjchen.top`)"
-      - "traefik.http.routers.blog.entryPoints=websecure"
-      - "traefik.http.routers.blog.tls.certresolver=myresolver"
-      - "traefik.http.services.blog.loadbalancer.server.port=3000"
-      - "traefik.http.routers.blog-http.rule=Host(`blog.dgkjchen.top`)"
-      - "traefik.http.routers.blog-http.entryPoints=web"
-      - "traefik.http.middlewares.blog-redirect.redirectscheme.scheme=https"
-      - "traefik.http.middlewares.blog-redirect.redirectscheme.permanent=true"
-      - "traefik.http.routers.blog-http.middlewares=blog-redirect"
+      - "traefik.http.routers.getchinabuddy.rule=Host(`getchinabuddy.com`) || Host(`www.getchinabuddy.com`)"
+      - "traefik.http.routers.getchinabuddy.entryPoints=websecure"
+      - "traefik.http.routers.getchinabuddy.tls.certresolver=myresolver"
+      - "traefik.http.services.getchinabuddy.loadbalancer.server.port=3000"
+      - "traefik.http.routers.getchinabuddy-http.rule=Host(`getchinabuddy.com`) || Host(`www.getchinabuddy.com`)"
+      - "traefik.http.routers.getchinabuddy-http.entryPoints=web"
+      - "traefik.http.middlewares.getchinabuddy-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.getchinabuddy-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.getchinabuddy-http.middlewares=getchinabuddy-redirect"
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000"]
       interval: 30s
@@ -28,8 +28,8 @@ services:
       retries: 3
 
 volumes:
-  blog-data:
-  blog-content:
+  getchinabuddy-data:
+  getchinabuddy-content:
 
 networks:
   traefik-net:

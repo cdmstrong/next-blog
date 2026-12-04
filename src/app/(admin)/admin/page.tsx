@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts } from "@/lib/guides";
 import { getAllResources } from "@/lib/resources";
 import { getStatsSummary } from "@/lib/stats";
 

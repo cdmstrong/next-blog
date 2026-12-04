@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # ============================================================
-# 博客网站一键部署脚本
+# ChinaBuddy 网站一键部署脚本
 # 支持: Docker 部署 + Nginx 反向代理 + Cloudflare CDN
 # ============================================================
 
-BLOG_DIR="/opt/blog"
+BLOG_DIR="/opt/getchinabuddy"
 DOMAIN=""
 USE_DOCKER=true
 SETUP_NGINX=false
@@ -26,14 +26,14 @@ usage() {
   echo "用法: ./deploy.sh [选项]"
   echo ""
   echo "选项:"
-  echo "  -d, --domain DOMAIN    绑定域名 (例如 blog.example.com)"
+  echo "  -d, --domain DOMAIN    绑定域名 (例如 getchinabuddy.com)"
   echo "  -n, --nginx            自动配置 Nginx 反向代理 + SSL"
   echo "  --no-docker            使用 PM2 直接部署 (不用 Docker)"
   echo "  -h, --help             显示帮助"
   echo ""
   echo "示例:"
-  echo "  ./deploy.sh -d blog.example.com -n        # Docker + Nginx + SSL"
-  echo "  ./deploy.sh -d blog.example.com -n --no-docker  # PM2 + Nginx + SSL"
+  echo "  ./deploy.sh -d getchinabuddy.com -n        # Docker + Nginx + SSL"
+  echo "  ./deploy.sh -d getchinabuddy.com -n --no-docker  # PM2 + Nginx + SSL"
   echo "  ./deploy.sh                                # 仅 Docker, 端口 3000"
 }
 
@@ -79,7 +79,7 @@ if [ -d "$BLOG_DIR/.git" ]; then
 else
   info "请将代码上传到 $BLOG_DIR"
   info "方式一: git clone <你的仓库> $BLOG_DIR"
-  info "方式二: scp -r ./blog/* $BLOG_DIR/"
+  info "方式二: scp -r ./* $BLOG_DIR/"
   if [ ! -f "$BLOG_DIR/package.json" ]; then
     error "目录 $BLOG_DIR 中没有项目代码，请先上传"
   fi
@@ -96,8 +96,8 @@ if [ ! -f "$BLOG_DIR/.env.production" ]; then
   echo "  R2_ACCOUNT_ID=你的account_id"
   echo "  R2_ACCESS_KEY_ID=你的access_key"
   echo "  R2_SECRET_ACCESS_KEY=你的secret_key"
-  echo "  R2_BUCKET_NAME=dggpt"
-  echo "  R2_CUSTOM_DOMAIN=blogassets.dgkjchen.top"
+  echo "  R2_BUCKET_NAME=chinabuddy-assets"
+  echo "  R2_CUSTOM_DOMAIN=assets.getchinabuddy.com"
   echo "  EOF"
   echo ""
   read -p "已配置好环境变量？(y/n) " -n 1 -r
@@ -144,11 +144,11 @@ else
   command -v pm2 >/dev/null 2>&1 || npm install -g pm2
 
   # 停止旧进程
-  pm2 delete blog 2>/dev/null || true
+  pm2 delete getchinabuddy 2>/dev/null || true
 
   # 启动
   info "启动服务..."
-  pm2 start npm --name "blog" -- start
+  pm2 start npm --name "getchinabuddy" -- start
   pm2 save
 
   # 设置开机自启
@@ -167,7 +167,7 @@ if [ "$SETUP_NGINX" = true ]; then
 
   info "配置 Nginx 反向代理: $DOMAIN"
 
-  cat > /tmp/blog-nginx << EOF
+  cat > /tmp/getchinabuddy-nginx << EOF
 server {
     listen 80;
     server_name ${DOMAIN};
@@ -191,9 +191,9 @@ server {
 }
 EOF
 
-  sudo cp /tmp/blog-nginx /etc/nginx/sites-available/blog
-  sudo ln -sf /etc/nginx/sites-available/blog /etc/nginx/sites-enabled/blog
-  rm /tmp/blog-nginx
+  sudo cp /tmp/getchinabuddy-nginx /etc/nginx/sites-available/getchinabuddy
+  sudo ln -sf /etc/nginx/sites-available/getchinabuddy /etc/nginx/sites-enabled/getchinabuddy
+  rm /tmp/getchinabuddy-nginx
 
   sudo nginx -t && sudo systemctl reload nginx
 
@@ -231,10 +231,10 @@ if [ "$USE_DOCKER" = true ]; then
   echo "  更新部署:     cd $BLOG_DIR && git pull && docker compose up -d --build"
   echo "  停止服务:     cd $BLOG_DIR && docker compose down"
 else
-  echo "  查看日志:     pm2 logs blog"
-  echo "  重启服务:     pm2 restart blog"
-  echo "  更新部署:     cd $BLOG_DIR && git pull && npm run build && pm2 restart blog"
-  echo "  停止服务:     pm2 stop blog"
+  echo "  查看日志:     pm2 logs getchinabuddy"
+  echo "  重启服务:     pm2 restart getchinabuddy"
+  echo "  更新部署:     cd $BLOG_DIR && git pull && npm run build && pm2 restart getchinabuddy"
+  echo "  停止服务:     pm2 stop getchinabuddy"
 fi
 
 if [ "$SETUP_NGINX" = true ]; then

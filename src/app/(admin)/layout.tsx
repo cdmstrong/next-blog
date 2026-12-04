@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "管理后台 - 东哥科技博客",
-  description: "博客管理后台",
+  title: "Admin — ChinaBuddy",
+  description: "ChinaBuddy content management",
 };
 
 export default function AdminGroupLayout({

@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LayoutShell } from "@/components/LayoutShell";
 
-const SITE_NAME = "东哥科技博客";
-const SITE_URL = "https://blog.dgkjchen.top";
-const SITE_DESCRIPTION = "东哥科技博客——专注前沿AI技术实践分享、开源项目解读、开发工具推荐与编程资源下载，助力开发者高效成长";
+const SITE_NAME = "ChinaBuddy";
+const SITE_URL = "https://getchinabuddy.com";
+const SITE_DESCRIPTION =
+  "ChinaBuddy helps foreigners in China with factory visits, medical appointments, and supplier sourcing — your local buddy for getting things done.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — AI技术实践分享与开发资源下载`,
+    default: `${SITE_NAME} — Your Local Partner in China`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: ["AI技术", "人工智能", "技术博客", "前端开发", "编程资源", "Next.js", "TypeScript", "开发工具"],
-  authors: [{ name: "东哥" }],
-  creator: "东哥",
+  keywords: [
+    "China services",
+    "factory visit China",
+    "supplier sourcing China",
+    "doctor appointment China",
+    "China buddy",
+    "China local partner",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   openGraph: {
     type: "website",
-    locale: "zh_CN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — AI技术实践分享与开发资源下载`,
+    title: `${SITE_NAME} — Your Local Partner in China`,
     description: SITE_DESCRIPTION,
   },
   twitter: {
-    card: "summary_large_image" as const,
-    title: `${SITE_NAME} — AI技术实践分享与开发资源下载`,
+    card: "summary_large_image",
+    title: `${SITE_NAME} — Your Local Partner in China`,
     description: SITE_DESCRIPTION,
   },
   robots: {
@@ -43,7 +49,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
     languages: {
-      "zh-CN": SITE_URL,
+      en: SITE_URL,
+      ja: `${SITE_URL}/ja`,
+      ko: `${SITE_URL}/ko`,
+      es: `${SITE_URL}/es`,
+      "x-default": SITE_URL,
     },
   },
 };
@@ -54,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <script
@@ -76,7 +86,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans">
-        <LayoutShell>{children}</LayoutShell>
+        {children}
       </body>
     </html>
   );

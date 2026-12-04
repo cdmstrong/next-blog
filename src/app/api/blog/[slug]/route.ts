@@ -6,7 +6,7 @@ import matter from "gray-matter";
 import { deleteFromR2, isR2Configured } from "@/lib/r2";
 import { requireAuth } from "@/lib/auth";
 
-const postsDirectory = path.join(process.cwd(), "src", "content", "blog");
+const postsDirectory = path.join(process.cwd(), "src", "content", "guides");
 
 function slugify(title: string): string {
   const datePrefix = new Date().toISOString().split("T")[0];

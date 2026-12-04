@@ -104,14 +104,14 @@ export default function ApiDocsPage() {
           <CodeBlock
             title="通用请求头"
             code={`# 使用 API Key（推荐用于脚本/CI）
-curl -H "X-API-Key: bk_your_api_key_here" https://blog.dgkjchen.top/api/blog
+curl -H "X-API-Key: bk_your_api_key_here" https://getchinabuddy.com/api/blog
 
 # 使用 Session Cookie（登录后获取）
-curl -c cookies.txt -X POST https://blog.dgkjchen.top/api/admin/login \\
+curl -c cookies.txt -X POST https://getchinabuddy.com/api/admin/login \\
   -H "Content-Type: application/json" \\
   -d '{"password":"your_password"}'
 # 后续请求带上 cookie
-curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
+curl -b cookies.txt https://getchinabuddy.com/api/blog`}
           />
         </div>
 
@@ -125,7 +125,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
             { name: "password", type: "string", required: true, desc: "管理员密码" },
           ]}
           response={`{ "success": true }`}
-          example={`curl -X POST https://blog.dgkjchen.top/api/admin/login \\
+          example={`curl -X POST https://getchinabuddy.com/api/admin/login \\
   -H "Content-Type: application/json" \\
   -c cookies.txt \\
   -d '{"password":"your_password"}'`}
@@ -148,7 +148,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
     "content": "# Next.js 15 新特性\\n\\n探索..."
   }
 ]`}
-          example={`curl https://blog.dgkjchen.top/api/blog`}
+          example={`curl https://getchinabuddy.com/api/blog`}
         />
 
         <Endpoint
@@ -162,7 +162,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
             { name: "date", type: "string", desc: "日期，默认今天" },
           ]}
           response={`{ "slug": "2026-07-05-my-new-post", "success": true }`}
-          example={`curl -X POST https://blog.dgkjchen.top/api/blog \\
+          example={`curl -X POST https://getchinabuddy.com/api/blog \\
   -H "X-API-Key: bk_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -186,7 +186,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
   "tags": ["Next.js", "React"],
   "author": "Admin"
 }`}
-          example={`curl https://blog.dgkjchen.top/api/blog/nextjs-15-features`}
+          example={`curl https://getchinabuddy.com/api/blog/nextjs-15-features`}
         />
 
         <Endpoint
@@ -201,7 +201,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
             { name: "date", type: "string", desc: "日期" },
           ]}
           response={`{ "slug": "2026-07-05-updated-title", "success": true }`}
-          example={`curl -X PUT https://blog.dgkjchen.top/api/blog/nextjs-15-features \\
+          example={`curl -X PUT https://getchinabuddy.com/api/blog/nextjs-15-features \\
   -H "X-API-Key: bk_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -215,7 +215,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
           method="DELETE" path="/api/blog/{slug}" desc="删除博客文章（同时删除 R2 中的图片）" auth
           params={[{ name: "slug", type: "string", desc: "文章 slug" }]}
           response={`{ "success": true }`}
-          example={`curl -X DELETE https://blog.dgkjchen.top/api/blog/nextjs-15-features \\
+          example={`curl -X DELETE https://getchinabuddy.com/api/blog/nextjs-15-features \\
   -H "X-API-Key: bk_your_key"`}
         />
 
@@ -229,12 +229,12 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
             { name: "file", type: "File", required: true, desc: "图片文件（JPEG/PNG/GIF/WebP/SVG/BMP/AVIF，最大 10MB）" },
           ]}
           response={`{
-  "url": "https://blogassets.dgkjchen.top/blog/1751xxxx-image.png",
+  "url": "https://assets.getchinabuddy.com/guides/1751xxxx-image.png",
   "key": "blog/1751xxxx-image.png",
   "fileName": "image.png",
   "size": 102400
 }`}
-          example={`curl -X POST https://blog.dgkjchen.top/api/blog/upload-image \\
+          example={`curl -X POST https://getchinabuddy.com/api/blog/upload-image \\
   -H "X-API-Key: bk_your_key" \\
   -F "file=@/path/to/image.png"`}
         />
@@ -258,7 +258,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
     "tags": ["Vue", "前端"]
   }
 ]`}
-          example={`curl https://blog.dgkjchen.top/api/resources`}
+          example={`curl https://getchinabuddy.com/api/resources`}
         />
 
         <Endpoint
@@ -267,7 +267,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
             { name: "file", type: "File", required: true, desc: "资源文件" },
           ]}
           response={`{ "key": "resources/1751xxxx-file.pdf", "fileName": "file.pdf", "size": "3.5 MB" }`}
-          example={`curl -X POST https://blog.dgkjchen.top/api/resources/upload \\
+          example={`curl -X POST https://getchinabuddy.com/api/resources/upload \\
   -H "X-API-Key: bk_your_key" \\
   -F "file=@/path/to/file.pdf"`}
         />
@@ -286,7 +286,7 @@ curl -b cookies.txt https://blog.dgkjchen.top/api/blog`}
           ]}
           response={`{ "id": "1751xxxx", "title": "...", ... }`}
           example={`# Step 1: 上传文件
-UPLOAD_RESULT=$(curl -s -X POST https://blog.dgkjchen.top/api/resources/upload \\
+UPLOAD_RESULT=$(curl -s -X POST https://getchinabuddy.com/api/resources/upload \\
   -H "X-API-Key: bk_your_key" \\
   -F "file=@/path/to/file.pdf")
 
@@ -295,7 +295,7 @@ FILE_NAME=$(echo $UPLOAD_RESULT | jq -r '.fileName')
 FILE_SIZE=$(echo $UPLOAD_RESULT | jq -r '.size')
 
 # Step 2: 创建资源
-curl -X POST https://blog.dgkjchen.top/api/resources \\
+curl -X POST https://getchinabuddy.com/api/resources \\
   -H "X-API-Key: bk_your_key" \\
   -H "Content-Type: application/json" \\
   -d "{
@@ -313,7 +313,7 @@ curl -X POST https://blog.dgkjchen.top/api/resources \\
           method="GET" path="/api/resources/{id}" desc="获取单个资源"
           params={[{ name: "id", type: "string", desc: "资源 ID" }]}
           response={`{ "id": "1751xxxx", "title": "...", ... }`}
-          example={`curl https://blog.dgkjchen.top/api/resources/1751xxxx`}
+          example={`curl https://getchinabuddy.com/api/resources/1751xxxx`}
         />
 
         <Endpoint
@@ -329,7 +329,7 @@ curl -X POST https://blog.dgkjchen.top/api/resources \\
             { name: "tags", type: "string[]", desc: "标签数组" },
           ]}
           response={`{ "id": "1751xxxx", "title": "更新后名称", ... }`}
-          example={`curl -X PUT https://blog.dgkjchen.top/api/resources/1751xxxx \\
+          example={`curl -X PUT https://getchinabuddy.com/api/resources/1751xxxx \\
   -H "X-API-Key: bk_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{"title": "更新后的名称"}'`}
@@ -339,7 +339,7 @@ curl -X POST https://blog.dgkjchen.top/api/resources \\
           method="DELETE" path="/api/resources/{id}" desc="删除资源（同时删除 R2 文件）" auth
           params={[{ name: "id", type: "string", desc: "资源 ID" }]}
           response={`{ "success": true }`}
-          example={`curl -X DELETE https://blog.dgkjchen.top/api/resources/1751xxxx \\
+          example={`curl -X DELETE https://getchinabuddy.com/api/resources/1751xxxx \\
   -H "X-API-Key: bk_your_key"`}
         />
 
@@ -353,7 +353,7 @@ curl -X POST https://blog.dgkjchen.top/api/resources \\
           response={`非图片：302 重定向到 R2 presigned URL（24小时有效）
 图片：200 直接返回文件流（Content-Disposition: attachment）`}
           example={`# 下载到本地文件
-curl -L -o file.pdf https://blog.dgkjchen.top/api/resources/1751xxxx/download`}
+curl -L -o file.pdf https://getchinabuddy.com/api/resources/1751xxxx/download`}
         />
 
         <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mt-10 mb-4 pb-2 border-b border-zinc-200 dark:border-zinc-800">
@@ -370,7 +370,7 @@ curl -L -o file.pdf https://blog.dgkjchen.top/api/resources/1751xxxx/download`}
     "lastUsedAt": 1751xxxx000
   }
 ]`}
-          example={`curl https://blog.dgkjchen.top/api/admin/api-keys \\
+          example={`curl https://getchinabuddy.com/api/admin/api-keys \\
   -H "X-API-Key: bk_your_key"`}
         />
 
@@ -380,7 +380,7 @@ curl -L -o file.pdf https://blog.dgkjchen.top/api/resources/1751xxxx/download`}
             { name: "name", type: "string", required: true, desc: "密钥名称" },
           ]}
           response={`{ "key": "bk_a1b2c3d4e5f6...", "name": "CI/CD 发布", "createdAt": 1751xxxx000 }`}
-          example={`curl -X POST https://blog.dgkjchen.top/api/admin/api-keys \\
+          example={`curl -X POST https://getchinabuddy.com/api/admin/api-keys \\
   -H "X-API-Key: bk_your_key" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "CI/CD 发布"}'`}
@@ -390,7 +390,7 @@ curl -L -o file.pdf https://blog.dgkjchen.top/api/resources/1751xxxx/download`}
           method="DELETE" path="/api/admin/api-keys?key={key}" desc="删除 API 密钥" auth
           params={[{ name: "key", type: "string", desc: "完整的 API 密钥" }]}
           response={`{ "success": true }`}
-          example={`curl -X DELETE "https://blog.dgkjchen.top/api/admin/api-keys?key=bk_a1b2c3d4e5f6..." \\
+          example={`curl -X DELETE "https://getchinabuddy.com/api/admin/api-keys?key=bk_a1b2c3d4e5f6..." \\
   -H "X-API-Key: bk_your_key"`}
         />
 
@@ -422,7 +422,7 @@ curl -L -o file.pdf https://blog.dgkjchen.top/api/resources/1751xxxx/download`}
             title="发布一篇带图片的博客文章"
             code={`#!/bin/bash
 API_KEY="bk_your_api_key_here"
-BASE_URL="https://blog.dgkjchen.top"
+BASE_URL="https://getchinabuddy.com"
 
 # 1. 上传图片
 IMG_RESULT=$(curl -s -X POST "$BASE_URL/api/blog/upload-image" \\
@@ -447,7 +447,7 @@ curl -s -X POST "$BASE_URL/api/blog" \\
             title="发布一个可下载的资源"
             code={`#!/bin/bash
 API_KEY="bk_your_api_key_here"
-BASE_URL="https://blog.dgkjchen.top"
+BASE_URL="https://getchinabuddy.com"
 
 # 1. 上传文件
 UPLOAD=$(curl -s -X POST "$BASE_URL/api/resources/upload" \\

@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: "https://blog.dgkjchen.top/sitemap.xml",
+    sitemap: "https://getchinabuddy.com/sitemap.xml",
   };
 }
